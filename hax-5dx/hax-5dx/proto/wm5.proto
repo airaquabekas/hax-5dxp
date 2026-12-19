@@ -1,0 +1,1806 @@
+syntax = "proto2";
+
+package wm5.protobuf;
+
+enum SystemConstant {
+  PROTOBUF_MESSAGE_REVISION = 5108;
+}
+
+enum ErrorCode {
+  ERR_SUCCESS = 0;
+  ERR_REQUEST = 1;
+  ERR_NOT_FOUND = 2;
+  ERR_ID_SERVER = 3;
+  ERR_ID_BANNED = 4;
+  ERR_USER_LOCKED = 5;
+  ERR_USER_VERSION = 6;
+  ERR_NAME_CONFLICTED = 7;
+  ERR_TEAM_LOCKED = 8;
+  ERR_FORBIDDEN = 9;
+  ERR_TEAM_DISSOLVED = 10;
+  ERR_USER_SUCCEEDED = 11;
+  ERR_BEING_TRANSFERRED = 12;
+  ERR_SCRATCH_LOCKED = 13;
+}
+
+enum LineType {
+  L_UNKNOWN = 0;
+  L_MOBILE = 1;
+  L_ISDN = 2;
+  L_BFLETS = 3;
+  L_ADSL = 4;
+  L_WIRED = 5;
+}
+
+enum TerminalType {
+  T_DRIVE = 0;
+  T_TERMINAL = 1;
+}
+
+enum DeviceType {
+  DEVICE_CARD = 0;
+  DEVICE_PHONE = 1;
+}
+
+enum WebsiteMembership {
+  MEMBER_NON_MEMBER = 0;
+  MEMBER_PREMIUM = 1;
+  MEMBER_FREE = 2;
+  MEMBER_PREMIUM_INACTIVE = 3;
+  MEMBER_FREE_INACTIVE = 4;
+}
+
+enum ItemCategory {
+  CAT_CUSTOM_COLOR = 1;
+  CAT_WHEEL = 2;
+  CAT_AERO = 3;
+  CAT_BONNET = 4;
+  CAT_WING = 5;
+  CAT_MIRROR = 6;
+  CAT_STICKER = 7;
+  CAT_NEON = 8;
+  CAT_TRUNK = 9;
+  CAT_NUMBER_PLATE = 10;
+  CAT_SPECIAL_STICKER = 11;
+  CAT_GT_WING = 12;
+  CAT_MINI_STICKER = 13;
+  CAT_AURA_MOTIF = 14;
+  CAT_METER = 15;
+  CAT_BGM = 16;
+  CAT_NAME_PLATE = 17;
+  CAT_NAME_FRAME = 18;
+  CAT_NUMBER = 19;
+  CAT_CHAR_EFFECT = 20;
+  CAT_MOTION_EFFECT = 21;
+  CAT_BGM_TRACK = 22;
+  CAT_SIDE_STICKER = 23;
+  CAT_ROOF_STICKER = 24;
+  CAT_TEAM_DECORATION = 25;
+  CAT_RIVAL_MARKER = 26;
+  CAT_STAMP = 27;
+  CAT_TERMINAL_BACKGROUND = 28;
+  CAT_CAR_TICKET = 201;
+  CAT_CONSUMPTION_ITEM = 202;
+}
+
+enum TutorialType {
+  TUTORIAL_STORY = 1;
+  TUTORIAL_TIME_ATTACK = 2;
+  TUTORIAL_GHOST = 4;
+  TUTORIAL_GHOST_CHALLENGE = 8;
+  TUTORIAL_GHOST_LEVEL = 16;
+  TUTORIAL_UNUSED_1 = 32;
+  TUTORIAL_GHOST_SEARCH = 64;
+  TUTORIAL_GHOST_COMPETITION = 128;
+  TUTORIAL_HP600_CARD = 256;
+  TUTORIAL_UNUSED_2 = 512;
+  TUTORIAL_COMPETITION_QUALIFIED = 1024;
+  TUTORIAL_COMPETITION_TERMINAL = 2048;
+  TUTORIAL_COMPETITION_NOTICE = 4096;
+  TUTORIAL_COMPETITION_FINISHED = 8192;
+  TUTORIAL_UNUSED_3 = 16384;
+  TUTORIAL_BINGO_RULE = 32768;
+  TUTORIAL_BINGO_NOTICE = 65536;
+  TUTORIAL_EXPEDITION_WANTED_2 = 131072;
+  TUTORIAL_SHOP_FOR_DRIVE = 262144;
+  TUTORIAL_SHOP_GRADE_GAUGE = 524288;
+  TUTORIAL_GHOST_STAMP = 1048576;
+  TUTORIAL_GHOST_STAMP_DECLINED = 2097152;
+  TUTORIAL_GHOST_STAMP_FRIENDS = 4194304;
+  TUTORIAL_TERMINAL_SCRATCH = 8388608;
+  TUTORIAL_TURN_SCRATCH_SHEET = 16777216;
+  TUTORIAL_INVITE_FRIEND_CAMPAIGN = 33554432;
+  TUTORIAL_CAR_COUPON_FULL_TUNED_RECEIVABLE = 67108864;
+  TUTORIAL_VS_CONTINUE_TICKET = 134217728;
+  TUTORIAL_EXPEDITION = 268435456;
+  TUTORIAL_EXPEDITION_WANTED = 536870912;
+  TUTORIAL_EXPEDITION_REWARD = 1073741824;
+}
+
+enum CarCreationMethod {
+  CAR_NEW = 0;
+  CAR_TRANSFER = 1;
+  CAR_HP600 = 2;
+  CAR_CAMPAIGN = 3;
+  CAR_COUPON = 4;
+  CAR_TICKET = 5;
+  CAR_FULL_TUNED = 6;
+}
+
+enum CarCreationCoupon {
+  CAR_COUPON_NONE = 0;
+  CAR_COUPON_HP600 = 1;
+  CAR_COUPON_BMW_M3_BLACK = 2;
+  CAR_COUPON_2000GT_BLACK = 3;
+  CAR_COUPON_CAMARO_SS_RS_BLACK = 4;
+  CAR_COUPON_CORVETTE_ZR1_TAXI = 5;
+  CAR_COUPON_CAMARO_SS_RS_TAXI = 6;
+  CAR_COUPON_SLK_350_PACE_CAR = 7;
+  CAR_COUPON_BMW_Z4_PACE_CAR = 8;
+  CAR_COUPON_HIACE_VAN_HIGH_LIFTED = 9;
+  CAR_COUPON_BMW_M1 = 10;
+  CAR_COUPON_BMW_M3_CSL = 11;
+  CAR_COUPON_BENZ_SLS_AMG = 12;
+  CAR_COUPON_BENZ_190E = 13;
+  CAR_COUPON_SUBARU_LEVORG = 14;
+  CAR_COUPON_AUDI_R8 = 15;
+  CAR_COUPON_AUDI_RS4 = 16;
+  CAR_COUPON_CHRYSLER_VIPER_SRT_10 = 17;
+  CAR_COUPON_CHRYSLER_CHARGER_SRT_8 = 18;
+  CAR_COUPON_BMW_MINI_COOPER_S_ALL4 = 19;
+  CAR_COUPON_MAZDA_ROADSTER_ND = 20;
+  CAR_COUPON_NISSAN_R35_NISMO = 21;
+  CAR_COUPON_NISSAN_FAIRLADY_Z_NISMO = 22;
+  CAR_COUPON_FULL_TUNED = 23;
+  CAR_COUPON_LAMBORGHINI_MIURA_P400S = 24;
+  CAR_COUPON_LAMBORGHINI_DIABLO_VT = 25;
+  CAR_COUPON_NISSAN_SILVIA_K_S = 26;
+}
+
+enum GameMode {
+  MODE_STORY = 1;
+  MODE_TIME_ATTACK = 2;
+  MODE_VS_BATTLE = 3;
+  MODE_GHOST_BATTLE = 4;
+  MODE_EVENT = 5;
+}
+
+enum GhostType {
+  GHOST_NORMAL = 1;
+  GHOST_PINCH_RUNNER = 2;
+  GHOST_DEFAULT = 3;
+  GHOST_REGION = 4;
+}
+
+enum GhostSelectionMethod {
+  GHOST_CHALLENGE = 1;
+  GHOST_SELECT_BY_LEVEL = 2;
+  GHOST_SELECT_CROWN_MATCH = 3;
+  GHOST_SELECT_STAMP_MATCH = 4;
+  GHOST_SELECT_FROM_HISTORY = 5;
+  GHOST_SEARCH_BY_SHOP = 6;
+  GHOST_SEARCH_BY_NAME = 7;
+  GHOST_ACCEPT_CHALLENGER = 8;
+  GHOST_APPOINTMENT = 9;
+  GHOST_DEFAULT_OPPONENT = 10;
+  GHOST_COMPETITION = 11;
+  GHOST_SPECIAL = 12;
+  GHOST_EXPEDITION = 13;
+}
+
+enum NoticeEntry {
+  NOTICE_TEAM_JOINED = 1;
+  NOTICE_TEAM_DISSOLVED = 2;
+  NOTICE_TEAM_LEADER_CHANGED = 3;
+  NOTICE_TEAM_FORCEDLY_DISSOLVED = 4;
+  NOTICE_TEAM_NOT_TRANSFERRED = 5;
+  NOTICE_TEAM_TRANSFERRED = 6;
+  NOTICE_TEAM_REJOIN_FINISHED = 7;
+  NOTICE_TEAM_NAME_CHANGED = 8;
+  NOTICE_TEAM_SUSPENDED = 9;
+  NOTICE_WEBSITE_CANCELLED = 10;
+  NOTICE_WEBSITE_EXPIRATION_EXPECTED = 11;
+  NOTICE_WEBSITE_EXPIRED = 12;
+}
+
+enum TeamNewsEntry {
+  NEWS_JOINED = 1;
+  NEWS_LEADER_CHANGED = 2;
+  NEWS_STICKER_CHANGED = 3;
+}
+
+enum MaxiGoldIncomeType {
+  INCOME_HP600_SENT = 1;
+  INCOME_HP600_RECEIVED = 2;
+  INCOME_GHOST_BATTLE = 3;
+  INCOME_REPAYING_CAMPAIGN = 4;
+  INCOME_WEBSITE = 5;
+  INCOME_TRANSFERRED = 6;
+}
+
+enum MaxiGoldBoostType {
+  BOOST_PREMIUM = 1;
+  BOOST_MEMBER = 2;
+  BOOST_ALL = 3;
+}
+
+enum FileType {
+  FILE_PROMOTION_ANNOUNCEMENT = 1;
+  FILE_SHOP_ANNOUNCEMENT = 2;
+  FILE_WEBSITE_ANNOUNCEMENT = 3;
+  FILE_FEATURE_ANNOUNCEMENT = 4;
+  FILE_SCRATCH_DIRECTIONS = 5;
+}
+
+enum CarCampaignUserState {
+  CAR_CAMPAIGN_NOT_ACCEPTED = 1;
+  CAR_CAMPAIGN_ACCEPTED = 2;
+  CAR_CAMPAIGN_FINISHED = 3;
+}
+
+enum GhostCompetitionParticipantState {
+  COMPETITION_NOT_PARTICIPATED = 1;
+  COMPETITION_QUALIFIED = 2;
+  COMPETITION_PARTICIPATED = 3;
+  COMPETITION_WON = 4;
+}
+
+enum GhostExpeditionParticipantState {
+  EXPEDITION_NOT_PARTICIPATED = 1;
+  EXPEDITION_PARTICIPATED = 2;
+  EXPEDITION_RESULT_CONFIRMED = 3;
+}
+
+enum ShopState {
+  SHOP_DISCOUNT_SALE = 1;
+  SHOP_DISCOUNT_SALE_FINISHED = 2;
+  SHOP_REPAYING_CAMPAIGN = 3;
+  SHOP_REPAYING_CAMPAIGN_FINISHED = 4;
+  SHOP_NEW_ARRIVALS = 5;
+}
+
+enum ScreenshotType {
+  SS_GHOST_BATTLE = 1;
+  SS_VERSUS_BATTLE = 2;
+  SS_TERMINAL = 3;
+}
+
+enum TransferState {
+  NOT_REGISTERED = 0;
+  NEW_REGISTRATION = 1;
+  TRANSFER_REQUIRED = 2;
+  TRANSFERRING = 3;
+  TRANSFERRED = 4;
+}
+
+enum BanacoinErrorCode {
+  BC_SUCCESS = 0;
+  BC_SHORTAGE = 1;
+  BC_BNID_MEMBER_ERROR = 2;
+  BC_UNKNOWN_ERROR = 3;
+  BC_BNID_SYSTEM_ERROR = 4;
+  BC_BNID_VERIFY_ERROR = 5;
+  BC_BNID_EXECUTE_ERROR = 6;
+}
+
+enum EventModeSerialErrorCode {
+  SERIAL_SUCCESS = 0;
+  SERIAL_ATTEMPT_TO_CHANGE = 1;
+  SERIAL_NO_INPUT = 2;
+  SERIAL_INVALID = 3;
+  SERIAL_EXPIRED = 4;
+  SERIAL_OTHER_PLACE = 5;
+}
+
+message RegisterSystemInfoRequest {
+  message ErrorLogEntry {
+    required uint32 datetime = 1;
+    required string message = 2;
+  }
+
+  required string pcb_serial = 1;
+  required TerminalType terminal_type = 2;
+  required uint32 rom_version = 3;
+  required string country = 4;
+  required LineType line_type = 5;
+  required string shop_name = 6;
+  required string shop_nickname = 7;
+  optional uint32 allnet_place_id = 8;
+  optional uint32 allnet_region0 = 9;
+  optional string mucha_place_id = 10;
+  optional uint32 mucha_prefecture_id = 11;
+  required string region_name0 = 12;
+  required string region_name1 = 13;
+  required string region_name2 = 14;
+  required string region_name3 = 15;
+  required sint32 timezone_offset = 16;
+  required SystemSetting system_setting = 17;
+  repeated RegisterSystemInfoRequest.ErrorLogEntry error_logs = 18;
+}
+
+message RegisterSystemInfoResponse {
+  required ErrorCode error = 1;
+  required uint32 region_id = 2;
+  required string place_id = 3;
+  required uint32 team_suspension_announcement_start_at = 6;
+  required uint32 team_suspension_start_at = 7;
+  required bool sending_report_permitted = 9;
+  required GameFeatureVersion feature_version = 10;
+  optional uint32 latest_competition_id = 11;
+  optional GhostCompetitionSchedule competition_schedule = 12;
+  optional SpecialGhostSchedule special_ghost_schedule = 13;
+  optional BingoSchedule bingo_schedule = 14;
+  optional bool bingo_event_was_held = 15;
+  optional CarCampaignSchedule car_campaign_schedule = 16;
+  optional GhostExpeditionSchedule expedition_schedule = 17;
+  optional bool display_of_scratch_terms = 18;
+  optional string scratch_notes = 19;
+  optional string scratch_terms = 20;
+  optional bool banacoin_affiliated_place = 23;
+  optional bool bnid_server_available = 24;
+  optional bool banacoin_available = 25;
+  optional bool scratch_available = 26;
+  optional InviteFriendCampaignSchedule invite_friend_campaign_schedule = 27;
+  optional bool expedition_event_was_held = 28;
+}
+
+message RegisterSystemStatsRequest {
+  message DriveStats {
+    repeated uint32 operation = 1 [packed = true];
+    repeated uint32 story = 2 [packed = true];
+    repeated uint32 versus = 3 [packed = true];
+    repeated uint32 ghost = 4 [packed = true];
+    repeated uint32 time_attack = 5 [packed = true];
+    repeated uint32 event = 6 [packed = true];
+    repeated uint32 ghost_selection = 7 [packed = true];
+  }
+
+  message TerminalStats {
+    repeated uint32 operation = 1 [packed = true];
+  }
+
+  required string pcb_serial = 1;
+  optional RegisterSystemStatsRequest.DriveStats drive_stats = 2;
+  optional RegisterSystemStatsRequest.TerminalStats terminal_stats = 3;
+}
+
+message RegisterSystemStatsResponse {
+  required ErrorCode error = 1;
+}
+
+message RegisterGhostTrailRequest {
+  required uint64 ghost_session_id = 1;
+  required GhostCar ghost = 2;
+  required bytes trail = 3;
+}
+
+message RegisterGhostTrailResponse {
+  required ErrorCode error = 1;
+}
+
+message LoadUserRequest {
+  optional string card_chip_id = 1;
+  optional string access_code = 2;
+  optional uint32 card_type_code = 3;
+  optional uint32 card_region_code = 4;
+  optional DeviceType device = 5;
+  optional uint32 user_id = 6;
+  required uint32 rom_version = 7;
+  required uint32 max_cars = 8;
+  optional bool create_user = 9;
+  optional bool require_bnid_user = 10;
+}
+
+message LoadUserResponse {
+  message CarState {
+    required bool has_opponent_ghost = 1;
+    optional GhostCompetitionParticipantState competition_state = 2;
+    required bool need_to_rename = 3;
+    required bool to_be_deleted = 4;
+    required bool event_joined = 5;
+    optional uint32 maxi_gold_boost_item_remaining_num = 6;
+    optional uint32 maxi_gold_boost_item_rate = 7;
+    optional MaxiGoldBoostType maxi_gold_boost_type = 8;
+  }
+
+  required ErrorCode error = 1;
+  optional uint32 unlock_at = 2;
+  optional string access_code = 3;
+  optional uint32 banapassport_am_id = 4;
+  optional string person_id = 5;
+  optional uint32 user_id = 6;
+  required uint32 maxi_gold = 7;
+  required uint32 total_maxi_gold = 8;
+  optional uint32 bnid_level = 9;
+  required uint32 num_of_owned_cars = 10;
+  repeated Car cars = 11;
+  repeated LoadUserResponse.CarState car_states = 12;
+  required CarCreationCoupon car_coupon = 13;
+  required uint32 hp600_count = 14;
+  required uint32 tutorials = 15;
+  optional CarCampaignUserState car_campaign_user_state = 16;
+  optional GhostCompetitionParticipantState competition_user_state = 17;
+  optional uint32 team_id = 18;
+  optional string team_name = 19;
+  optional uint32 team_sticker_font = 20;
+  required WebsiteMembership membership = 21;
+  required TransferState transfer_state = 22;
+  optional string session_id = 23;
+  optional bool banacoin_available = 24;
+  optional uint32 total_vs_star_count = 25;
+  optional uint32 total_vs_medal_point = 26;
+  optional CopiedCar copied_car = 27;
+  optional bool was_created_today = 28;
+  optional bool participated_in_invite_friend_campaign = 29;
+}
+
+message UpdateUserLockRequest {
+  optional uint32 user_id = 1;
+  optional string card_chip_id = 2;
+  optional string access_code = 3;
+  optional uint32 card_type_code = 4;
+  optional uint32 card_region_code = 5;
+  optional DeviceType device = 6;
+  required uint32 unlock_at = 7;
+}
+
+message UpdateUserLockResponse {
+  required ErrorCode error = 1;
+}
+
+message LoadDriveInformationRequest {
+  optional uint32 user_id = 1;
+}
+
+message LoadDriveInformationResponse {
+  required ErrorCode error = 1;
+  repeated NoticeEntry notice_window = 2;
+  repeated string notice_window_message = 3;
+  optional TransferNotice transfer_notice = 4;
+  repeated uint32 restricted_models = 6;
+  optional bool announce_feature = 7;
+  optional bool announce_mobile = 8;
+  optional uint32 num_of_vs_continue_tickets = 9;
+}
+
+message LoadCarRequest {
+  required uint32 car_id = 1;
+  optional bool event_mode = 2;
+  optional string event_mode_serial = 3;
+}
+
+message LoadCarResponse {
+  required ErrorCode error = 1;
+  required Car car = 2;
+  required uint32 tuning_point = 3;
+  required uint32 shop_point = 4;
+  required uint32 shop_grade = 5;
+  required uint32 odometer = 6;
+  required uint32 play_count = 7;
+  required bool earned_custom_color = 8;
+  required uint32 total_maxi_gold = 9;
+  required CarSetting setting = 10;
+  repeated uint32 bgm_playlist = 11;
+  required uint32 vs_play_count = 12;
+  required uint32 vs_burst_count = 13;
+  required uint32 vs_star_count = 14;
+  required uint32 vs_star_count_max = 15;
+  required sint32 vs_cool_or_wild = 16;
+  required sint32 vs_smooth_or_rough = 17;
+  required uint32 vs_triple_star_medals = 18;
+  required uint32 vs_double_star_medals = 19;
+  required uint32 vs_single_star_medals = 20;
+  required uint32 vs_plain_medals = 21;
+  required uint32 rg_play_count = 22;
+  required uint32 rg_win_count = 23;
+  required uint32 maxi_coin = 24;
+  required uint32 rg_block = 25;
+  repeated uint32 rg_progress = 26 [packed = true];
+  required uint32 rg_clear_count = 27;
+  required uint32 rg_consecutive_losses = 28;
+  required uint32 rg_character_effect = 29;
+  required uint32 rg_motion_effect = 30;
+  required uint32 st_play_count = 34;
+  required uint32 st_clear_bits = 35;
+  required uint32 st_clear_div_count = 36;
+  required uint32 st_clear_count = 37;
+  required uint64 st_lose_bits = 38;
+  required bool st_lose = 39;
+  required uint32 st_consecutive_wins = 40;
+  required uint32 st_consecutive_wins_max = 41;
+  optional ChallengerCar challenger = 42;
+  optional uint32 challenger_return_count = 43;
+  optional GhostCar opponent_ghost = 44;
+  optional uint64 opponent_trail_id = 45;
+  optional uint32 opponent_competition_id = 46;
+  optional GhostCompetitionParameter competition_parameter = 47;
+  repeated string special_titles = 48;
+  repeated string earned_titles = 49;
+  repeated CarItem owned_items = 50;
+  required bool aura_motif_auto_change = 51;
+  optional SpecialAuraMotif special_aura_motif = 52;
+  required uint32 screenshot_count = 53;
+  required uint32 rg_stamp = 54;
+  optional uint32 num_of_challengers = 55;
+  required uint32 rg_past_clear_regions = 56;
+  optional Car challenger_car = 57;
+  optional bool announce_event_mode_prize = 58;
+  optional GhostExpeditionParticipantState ghost_expedition_state = 59;
+}
+
+message CreateCarRequest {
+  optional uint32 user_id = 1;
+  optional uint32 banapassport_am_id = 2;
+  optional string card_chip_id = 3;
+  optional string access_code = 4;
+  optional uint32 card_type_code = 5;
+  optional uint32 card_region_code = 6;
+  optional DeviceType device = 7;
+  required Car car = 8;
+  required bool transmission = 9;
+  required CarCreationMethod method = 10;
+  required uint32 timestamp = 11;
+  optional uint32 user_item_id = 12;
+  optional uint32 deleted_car_id = 13;
+}
+
+message CreateCarResponse {
+  required ErrorCode error = 1;
+  optional string access_code = 2;
+  optional uint32 banapassport_am_id = 3;
+  optional string person_id = 4;
+  required uint32 user_id = 5;
+  required uint32 car_id = 6;
+  optional uint32 bnid_level = 7;
+  optional uint32 st_clear_bits = 8;
+  optional uint32 st_clear_div_count = 9;
+  optional uint32 st_clear_count = 10;
+  optional uint64 st_lose_bits = 11;
+  optional bool st_lose = 12;
+  optional uint32 st_consecutive_wins = 13;
+  optional uint32 st_consecutive_wins_max = 14;
+  optional SpecialAuraMotif special_aura_motif = 15;
+  required uint32 rg_stamp = 16;
+  optional uint32 full_tuned_car_coupon_unreceivable_at = 17;
+}
+
+message LoadGameHistoryRequest {
+  required uint32 car_id = 1;
+}
+
+message LoadGameHistoryResponse {
+  message TimeAttackRecord {
+    required uint32 course = 1;
+    optional uint32 time = 2;
+    optional uint32 tune_power = 3;
+    optional uint32 tune_handling = 4;
+    optional uint32 whole_rank = 5;
+    required uint32 whole_participants = 6;
+    optional uint32 model_rank = 7;
+    required uint32 model_participants = 8;
+  }
+
+  message GhostBattleRecord {
+    required string opponent_name = 1;
+    required uint32 opponent_model = 2;
+    required uint32 opponent_visual_model = 3;
+    required uint32 opponent_default_color = 4;
+    required uint32 opponent_region_id = 5;
+    required uint32 opponent_tune_power = 6;
+    required uint32 opponent_tune_handling = 7;
+    required uint32 area = 8;
+    required sint32 result = 9;
+    required bool is_challenger = 10;
+    required uint32 stamp_return_count = 11;
+    required uint32 played_at = 12;
+    required string played_shop_name = 13;
+  }
+
+  required ErrorCode error = 1;
+  repeated LoadGameHistoryResponse.TimeAttackRecord ta_records = 2;
+  required uint32 ta_ranking_updated_at = 3;
+  repeated LoadGameHistoryResponse.GhostBattleRecord ghost_history = 4;
+  required uint32 ghost_battle_count = 5;
+  required uint32 ghost_battle_win_count = 6;
+  required uint32 stamp_sheet_count = 7;
+  repeated uint32 stamp_sheet = 8;
+}
+
+message UpdateCarRequest {
+  required uint32 car_id = 1;
+  optional Car car = 2;
+  optional uint32 hp600_count = 3;
+  repeated CarItem earned_items = 4;
+  optional CarSetting setting = 5;
+  optional uint32 earned_maxi_gold = 6;
+  optional uint32 expended_maxi_gold = 7;
+  optional uint32 maxi_gold = 8;
+  optional bool to_be_deleted = 9;
+  optional bool aura_motif_auto_change = 10;
+  optional bool repaying_campaign = 11;
+  optional uint32 rg_stamp = 12;
+  required uint32 timestamp = 13;
+}
+
+message UpdateCarResponse {
+  required ErrorCode error = 1;
+}
+
+message SaveGameResultRequest {
+  message StoryResult {
+    required uint32 st_play_count = 1;
+    optional uint32 tuning_point = 2;
+    optional uint32 st_clear_bits = 3;
+    optional uint32 st_clear_div_count = 4;
+    optional uint32 st_clear_count = 5;
+    optional uint64 st_lose_bits = 6;
+    optional bool st_lose = 7;
+    optional uint32 st_consecutive_wins = 8;
+    required uint32 st_played_story = 9;
+  }
+
+  message TimeAttackResult {
+    required uint32 time = 1;
+    required uint32 course = 2;
+    required uint32 section_1_time = 3;
+    required uint32 section_2_time = 4;
+    required uint32 section_3_time = 5;
+    required uint32 section_4_time = 6;
+    optional uint32 section_5_time = 7;
+    optional uint32 section_6_time = 8;
+    optional uint32 section_7_time = 9;
+    optional uint32 whole_rank = 10;
+    optional uint32 model_rank = 11;
+    required bool is_morning = 12;
+  }
+
+  message VersusBattleResult {
+    required uint32 result = 1;
+    required bool survived = 2;
+    repeated uint32 opponent_car_id = 3;
+    required uint32 num_of_players = 5;
+    required uint32 vs_play_count = 6;
+    optional uint32 vs_burst_count = 7;
+    optional uint32 vs_star_count = 8;
+    optional sint32 vs_cool_or_wild = 9;
+    optional sint32 vs_smooth_or_rough = 10;
+    optional uint32 vs_triple_star_medals = 11;
+    optional uint32 vs_double_star_medals = 12;
+    optional uint32 vs_single_star_medals = 13;
+    optional uint32 vs_plain_medals = 14;
+    optional uint32 bingo_event_id = 15;
+    optional uint32 bingo_card_id = 16;
+    required uint32 area = 17;
+    required bool is_morning = 18;
+  }
+
+  message GhostBattleResult {
+    message GhostExpeditionResult {
+      required uint32 ghost_expedition_id = 1;
+      optional uint32 sugoroku_point = 2;
+      optional uint32 score = 3;
+      optional uint32 wanted_id = 4;
+      repeated UserItem earned_items = 5;
+      optional bool afterevent_bonus = 6;
+      optional uint32 earned_score = 7;
+    }
+
+    required sint32 result = 1;
+    required uint32 opponent_car_id = 2;
+    required uint32 area = 3;
+    required GhostSelectionMethod selection_method = 4;
+    optional uint32 stamp_sheet_count = 5;
+    repeated uint32 stamp_sheet = 6;
+    optional bool receive_stamp = 7;
+    required uint32 rg_play_count = 8;
+    optional uint32 rg_win_count = 9;
+    optional uint32 maxi_coin = 10;
+    optional uint32 shop_point = 11;
+    optional uint32 shop_grade = 12;
+    optional uint32 rg_block = 13;
+    repeated uint32 rg_progress = 14 [packed = true];
+    optional uint32 rg_clear_count = 15;
+    optional uint32 competition_id = 16;
+    optional uint32 period_id = 17;
+    optional uint32 braking_point = 18;
+    optional bool used_maxi_gold_boost_item = 19;
+    optional bool acquire_crown = 20;
+    optional bool acquire_all_crowns = 21;
+    optional uint32 rg_stamp = 23;
+    repeated uint32 confirmed_transferred_stamp_target_car_ids = 24;
+    required bool is_morning = 25;
+    optional SaveGameResultRequest.GhostBattleResult.GhostExpeditionResult expedition_result = 26;
+  }
+
+  required uint32 car_id = 1;
+  required GameMode game_mode = 2;
+  required uint32 played_at = 3;
+  required uint32 play_count = 4;
+  required bool retired = 5;
+  required bool timeup = 6;
+  optional Car car = 7;
+  optional CarSetting setting = 8;
+  optional uint32 odometer = 9;
+  optional uint32 hp600_count = 10;
+  optional bool earned_custom_color = 11;
+  repeated TutorialType confirmed_tutorials = 12;
+  repeated CarItem earned_items = 13;
+  repeated string preserved_titles = 15;
+  optional uint32 earned_maxi_gold = 16;
+  optional uint32 expended_maxi_gold = 17;
+  optional uint32 maxi_gold = 18;
+  optional bool repaying_campaign = 20;
+  repeated uint32 neighbor_cars = 21;
+  optional SaveGameResultRequest.StoryResult st_result = 22;
+  optional SaveGameResultRequest.TimeAttackResult ta_result = 23;
+  optional SaveGameResultRequest.VersusBattleResult vs_result = 24;
+  optional SaveGameResultRequest.GhostBattleResult rg_result = 25;
+}
+
+message SaveGameResultResponse {
+  required ErrorCode error = 1;
+  optional uint64 ghost_session_id = 2;
+}
+
+message SaveChargeRequest {
+  message ChargeLog {
+    required uint32 datetime = 1;
+    required string pcb_serial = 2;
+    required string place_id = 3;
+    optional uint32 user_id = 4;
+  }
+
+  repeated SaveChargeRequest.ChargeLog charge_logs = 1;
+}
+
+message SaveChargeResponse {
+  required ErrorCode error = 1;
+}
+
+message LoadGhostBattleInfoRequest {
+  required uint32 car_id = 1;
+}
+
+message LoadGhostBattleInfoResponse {
+  message WeakenedCar {
+    required uint32 car_id = 1;
+    required uint32 consecutive_losses = 2;
+  }
+
+  required ErrorCode error = 1;
+  repeated FriendCar friend_cars = 2;
+  repeated ChallengerCar challengers = 3;
+  repeated StampTargetCar stamp_target_cars = 4;
+  repeated Car history = 5;
+  optional GhostCar default_opponent = 6;
+  required uint32 stamp_sheet_count = 7;
+  repeated uint32 stamp_sheet = 8;
+  repeated uint32 stamp_return_stats = 9;
+  repeated LoadGhostBattleInfoResponse.WeakenedCar weakened_cars = 10;
+  optional GhostCar special_ghost = 11;
+  repeated PreviousVersionStampTargetCar previous_version_stamp_target_cars = 12;
+}
+
+message LoadStampTargetRequest {
+  required uint32 car_id = 1;
+  required bool need_to_promote = 2;
+}
+
+message LoadStampTargetResponse {
+  required ErrorCode error = 1;
+  repeated StampTargetCar cars = 2;
+  repeated ChallengerCar challengers = 3;
+}
+
+message LockStampTargetRequest {
+  required uint32 car_id = 1;
+  repeated uint32 target_cars = 2;
+}
+
+message LockStampTargetResponse {
+  required ErrorCode error = 1;
+}
+
+message LoadGhostCompetitionInfoRequest {
+  required uint32 car_id = 1;
+  required uint32 competition_id = 2;
+}
+
+message LoadGhostCompetitionInfoResponse {
+  required ErrorCode error = 1;
+  optional uint32 period_id = 2;
+  required bool closed = 3;
+  optional uint32 braking_point = 4;
+  optional bool qualified = 5;
+  repeated sint32 top_results = 6 [packed = true];
+  optional sint32 result = 7;
+  optional uint32 rank = 8;
+  repeated float parameters1 = 9;
+  optional bool parameters2 = 10;
+}
+
+message LoadTimeAttackRecordRequest {
+  optional uint32 car_id = 1;
+  required uint32 model = 2;
+  required uint32 course = 3;
+}
+
+message LoadTimeAttackRecordResponse {
+  required ErrorCode error = 1;
+  repeated uint32 whole_ranking = 2 [packed = true];
+  repeated uint32 model_ranking = 3 [packed = true];
+  optional uint32 personal_best_time = 4;
+  optional uint32 pb_section_1_time = 5;
+  optional uint32 pb_section_2_time = 6;
+  optional uint32 pb_section_3_time = 7;
+  optional uint32 pb_section_4_time = 8;
+  optional uint32 pb_section_5_time = 9;
+  optional uint32 pb_section_6_time = 10;
+  optional uint32 pb_section_7_time = 11;
+}
+
+message SaveTerminalResultRequest {
+  required uint32 user_id = 1;
+  required uint32 timestamp = 2;
+  repeated uint32 car_order = 3;
+  optional uint32 team_car_id = 4;
+  repeated TutorialType confirmed_tutorials = 5;
+  optional bool team_notices_confirmed = 6;
+  optional bool team_menu_entered = 7;
+  optional bool garage_menu_entered = 8;
+}
+
+message SaveTerminalResultResponse {
+  required ErrorCode error = 1;
+}
+
+message PingRequest {
+  optional uint32 ping = 1;
+}
+
+message PingResponse {
+  required ErrorCode error = 1;
+  required uint32 pong = 2;
+  optional bool bnid_server_available = 3;
+  optional bool banacoin_available = 4;
+}
+
+message LoadTerminalInformationRequest {
+  required uint32 user_id = 1;
+}
+
+message LoadTerminalInformationResponse {
+  message TeamNews {
+    required TeamNewsEntry news_type = 1;
+    required uint32 datetime = 2;
+    optional string field_1 = 3;
+    optional uint32 field_2 = 4;
+  }
+
+  message TerminalNotice {
+    required NoticeEntry notice_type = 1;
+    optional string field_1 = 2;
+    optional uint32 field_2 = 3;
+    optional uint32 field_3 = 4;
+  }
+
+  required ErrorCode error = 1;
+  optional uint32 team_created_at = 2;
+  optional bool team_applying = 3;
+  optional Team team = 4;
+  optional uint32 num_of_pending_members = 5;
+  repeated LoadTerminalInformationResponse.TeamNews team_news_entries = 6;
+  repeated TeamApplicant applicants = 7;
+  optional uint32 team_car_id = 8;
+  required bool maxi_gold_receivable = 9;
+  repeated LoadTerminalInformationResponse.TerminalNotice notice_entries = 10;
+  repeated string notice_message = 11;
+  repeated NoticeEntry notice_window = 12;
+  repeated string notice_window_message = 13;
+  required TransferNotice transfer_notice = 14;
+  required bool announce_feature = 16;
+  required bool prize_receivable = 17;
+  required bool free_scratched = 18;
+}
+
+message CreateUserRequest {
+  optional uint32 banapassport_am_id = 1;
+  optional string card_chip_id = 2;
+  optional string access_code = 3;
+  optional uint32 card_type_code = 4;
+  optional uint32 card_region_code = 5;
+  optional DeviceType device = 6;
+  required uint32 timestamp = 7;
+}
+
+message CreateUserResponse {
+  required ErrorCode error = 1;
+  optional string access_code = 2;
+  optional uint32 banapassport_am_id = 3;
+  optional string person_id = 4;
+  required uint32 user_id = 5;
+  optional uint32 bnid_level = 6;
+}
+
+message AskAccessCodeRequest {
+  required string card_chip_id = 1;
+}
+
+message AskAccessCodeResponse {
+  required ErrorCode error = 1;
+  required string access_code = 2;
+}
+
+message RegisterOpponentGhostRequest {
+  required uint32 car_id = 1;
+  required uint32 special_ghost_id = 2;
+}
+
+message RegisterOpponentGhostResponse {
+  required ErrorCode error = 1;
+}
+
+message CheckTeamNameRequest {
+  required string team_name = 1;
+}
+
+message CheckTeamNameResponse {
+  required ErrorCode error = 1;
+}
+
+message CreateTeamRequest {
+  required uint32 user_id = 1;
+  required string team_name = 2;
+  required uint32 timestamp = 3;
+}
+
+message CreateTeamResponse {
+  required ErrorCode error = 1;
+  optional Team team = 2;
+  optional uint32 team_car_id = 3;
+}
+
+message SearchTeamRequest {
+  optional string name = 1;
+  optional string place_id = 2;
+}
+
+message SearchTeamResponse {
+  required ErrorCode error = 1;
+  repeated Team teams = 2;
+  optional Team name_matched_team = 3;
+}
+
+message JoinTeamRequest {
+  required uint32 user_id = 1;
+  required uint32 team_id = 2;
+}
+
+message JoinTeamResponse {
+  required ErrorCode error = 1;
+}
+
+message ApproveTeamApplicantsRequest {
+  required uint32 user_id = 1;
+  repeated uint32 approved_users = 2;
+  repeated uint32 rejected_users = 3;
+}
+
+message ApproveTeamApplicantsResponse {
+  required ErrorCode error = 1;
+  required uint32 num_of_members = 2;
+  required uint32 num_of_member_cars = 3;
+  required uint32 num_of_applicants = 4;
+}
+
+message LeaveTeamRequest {
+  required uint32 user_id = 1;
+}
+
+message LeaveTeamResponse {
+  required ErrorCode error = 1;
+}
+
+message DissolveTeamRequest {
+  required uint32 user_id = 1;
+}
+
+message DissolveTeamResponse {
+  required ErrorCode error = 1;
+}
+
+message LoadTeamMembersRequest {
+  required uint32 team_id = 1;
+}
+
+message LoadTeamMembersResponse {
+  required ErrorCode error = 1;
+  optional Team team = 2;
+  repeated TeamMember members = 3;
+}
+
+message LoadTeamApplicantsRequest {
+  required uint32 team_id = 1;
+}
+
+message LoadTeamApplicantsResponse {
+  required ErrorCode error = 1;
+  repeated TeamApplicant applicants = 2;
+}
+
+message UpdateTeamRequest {
+  required uint32 user_id = 1;
+  optional uint32 team_sticker_font = 2;
+  optional bool closed = 3;
+  required uint32 timestamp = 4;
+}
+
+message UpdateTeamResponse {
+  required ErrorCode error = 1;
+}
+
+message GrantCarRightRequest {
+  required uint32 user_id = 1;
+  required uint32 target_user_id = 2;
+  required uint32 timestamp = 3;
+}
+
+message GrantCarRightResponse {
+  required ErrorCode error = 1;
+}
+
+message LoadCarCampaignInfoRequest {
+  required uint32 user_id = 1;
+}
+
+message LoadCarCampaignInfoResponse {
+  required ErrorCode error = 1;
+  required CarCampaignUserState car_campaign_user_state = 2;
+  required uint32 num_of_pieces = 3;
+  required uint32 num_of_remaining_lotteries = 4;
+  required uint32 lottery_open_bits = 5;
+}
+
+message SaveCarCampaignInfoRequest {
+  required uint32 user_id = 1;
+  required uint32 lottery_open_bits = 2;
+  required uint32 timestamp = 3;
+}
+
+message SaveCarCampaignInfoResponse {
+  required ErrorCode error = 1;
+}
+
+message AcceptCarCampaignRequest {
+  required uint32 user_id = 1;
+}
+
+message AcceptCarCampaignResponse {
+  required ErrorCode error = 1;
+}
+
+message LoadGhostCompetitionRankingRequest {
+  required uint32 car_id = 1;
+  required uint32 competition_id = 2;
+}
+
+message LoadGhostCompetitionRankingResponse {
+  message Entry {
+    required uint32 rank = 1;
+    required sint32 result = 2;
+    required uint32 car_id = 3;
+    required string name = 4;
+    required uint32 region_id = 5;
+    required uint32 model = 6;
+    required uint32 visual_model = 7;
+    required uint32 default_color = 8;
+    required string title = 10;
+    required uint32 level = 11;
+    optional string team_name = 12;
+    required string played_shop_name = 13;
+    required uint32 played_at = 14;
+  }
+
+  required ErrorCode error = 1;
+  optional uint32 period_id = 2;
+  required uint32 num_of_participants = 3;
+  optional GhostCompetitionSchedule competition_schedule = 4;
+  optional LoadGhostCompetitionRankingResponse.Entry own_record = 5;
+  repeated LoadGhostCompetitionRankingResponse.Entry top_records = 6;
+}
+
+message LoadShopInformationRequest {
+  required uint32 user_id = 1;
+  required uint32 car_id = 2;
+  required uint32 model = 3;
+  required string place_id = 4;
+}
+
+message LoadShopInformationResponse {
+  message ShopItem {
+    required ItemCategory category = 1;
+    required uint32 item_id = 2;
+    required uint32 price = 3;
+    optional uint32 discount_price = 4;
+    required bool recommended = 5;
+    required bool is_new = 6;
+    optional uint32 sale_until = 7;
+    required uint32 shop_grade = 8;
+  }
+
+  required ErrorCode error = 1;
+  repeated LoadShopInformationResponse.ShopItem items = 3;
+  optional ShopState shop_state = 4;
+  required bool notice_unlocked = 5;
+  optional RepayingCampaignSchedule repaying_campaign = 6;
+  optional uint32 campaign_expended_maxi_gold = 7;
+}
+
+message ReceiveMaxiGoldRequest {
+  required uint32 user_id = 1;
+}
+
+message ReceiveMaxiGoldResponse {
+  message IncomeEntry {
+    required uint32 datetime = 1;
+    required bool is_utc = 2;
+    required MaxiGoldIncomeType income_type = 3;
+    required uint32 amount = 4;
+  }
+
+  required ErrorCode error = 1;
+  required uint32 maxi_gold_before = 2;
+  required uint32 maxi_gold_after = 3;
+  repeated ReceiveMaxiGoldResponse.IncomeEntry income = 6;
+  repeated UserItem owned_user_items = 7;
+}
+
+message StartTransferRequest {
+  required uint32 banapassport_am_id = 1;
+}
+
+message StartTransferResponse {
+  required ErrorCode error = 1;
+  required uint32 user_id = 2;
+  optional uint32 polling_interval = 3;
+}
+
+message RenameCarRequest {
+  required uint32 car_id = 1;
+  required string name = 2;
+}
+
+message RenameCarResponse {
+  required ErrorCode error = 1;
+}
+
+message RenameTeamRequest {
+  required uint32 user_id = 1;
+  required string team_name = 2;
+}
+
+message RenameTeamResponse {
+  required ErrorCode error = 1;
+}
+
+message LoadBingoInformationRequest {
+  required uint32 car_id = 1;
+  required uint32 bingo_event_id = 2;
+}
+
+message LoadBingoInformationResponse {
+  required ErrorCode error = 1;
+  required BingoSchedule bingo_schedule = 2;
+  optional BingoCard bingo_card = 3;
+  repeated bool mark = 4;
+  required uint32 num_of_completions = 5;
+  repeated string stocked_names = 6;
+  repeated uint32 car_ids_of_stocked_name = 7;
+  required uint32 num_of_deletions = 8;
+  required bool announced_completion = 9;
+}
+
+message CreateBingoCardRequest {
+  required uint32 car_id = 1;
+}
+
+message CreateBingoCardResponse {
+  required ErrorCode error = 1;
+  required BingoCard bingo_card1 = 2;
+  required BingoCard bingo_card2 = 3;
+  required BingoCard bingo_card3 = 4;
+}
+
+message SaveBingoResultRequest {
+  required uint32 car_id = 1;
+  required uint32 num_of_deletions = 2;
+  repeated uint32 car_ids_of_consumed_name = 3;
+  repeated bool mark = 4;
+  optional bool completed = 5;
+}
+
+message SaveBingoResultResponse {
+  required ErrorCode error = 1;
+}
+
+message SaveScreenshotRequest {
+  message OpponentCar {
+    optional uint32 car_id = 1;
+    required uint32 tune_power = 2;
+    required uint32 tune_handling = 3;
+  }
+
+  message GhostBattleImage {
+    required uint32 tune_power = 1;
+    required uint32 tune_handling = 2;
+    required uint32 area = 3;
+    required uint32 stamp_return_count = 4;
+    required SaveScreenshotRequest.OpponentCar opponent = 5;
+  }
+
+  message VersusBattleImage {
+    required uint32 tune_power = 1;
+    required uint32 tune_handling = 2;
+    required uint32 area = 3;
+    repeated SaveScreenshotRequest.OpponentCar opponents = 4;
+  }
+
+  message TerminalImage {
+  }
+
+  required uint32 car_id = 1;
+  required uint32 timestamp = 2;
+  required ScreenshotType image_type = 3;
+  required bytes image = 4;
+  optional SaveScreenshotRequest.GhostBattleImage ghost_metadata = 5;
+  optional SaveScreenshotRequest.VersusBattleImage versus_metadata = 6;
+  optional SaveScreenshotRequest.TerminalImage terminal_metadata = 7;
+}
+
+message SaveScreenshotResponse {
+  required ErrorCode error = 1;
+}
+
+message SaveClientReportRequest {
+  required bytes report = 1;
+  required uint32 modified_at = 2;
+}
+
+message SaveClientReportResponse {
+  required ErrorCode error = 1;
+}
+
+message LoadScratchInformationRequest {
+  required uint32 user_id = 1;
+}
+
+message LoadScratchInformationResponse {
+  required ErrorCode error = 1;
+  repeated ScratchSheet scratch_sheets = 2;
+  required uint32 current_sheet = 3;
+  required uint32 num_of_scratched = 4;
+  repeated UserItem owned_user_items = 5;
+  optional uint32 banacoins_remain = 6;
+}
+
+message SaveScratchSheetRequest {
+  required uint32 target_sheet = 1;
+  required uint32 target_square = 2;
+  optional uint32 user_id = 3;
+  optional string session_id = 4;
+  optional string person_id = 5;
+  optional uint32 price = 6;
+  required uint32 timestamp = 7;
+}
+
+message SaveScratchSheetResponse {
+  required ErrorCode error = 1;
+  repeated ScratchSheet scratch_sheets = 2;
+  required uint32 current_sheet = 3;
+  required uint32 num_of_scratched = 4;
+  optional UserItem earned_item = 5;
+  optional BanacoinErrorCode banacoin_error = 6;
+  optional string session_id = 7;
+  optional string contact_number = 8;
+  optional uint32 banacoins_remain = 9;
+}
+
+message TurnScratchSheetRequest {
+  required uint32 user_id = 1;
+  required uint32 target_sheet = 2;
+}
+
+message TurnScratchSheetResponse {
+  required ErrorCode error = 1;
+}
+
+message CheckItemReceivableCarsRequest {
+  required uint32 user_id = 1;
+  repeated UserItem items_to_be_earned = 2;
+}
+
+message CheckItemReceivableCarsResponse {
+  required ErrorCode error = 1;
+  repeated uint32 car_ids = 2;
+}
+
+message ReceiveUserItemsRequest {
+  required uint32 car_id = 1;
+  repeated uint32 target_item_ids = 2;
+}
+
+message ReceiveUserItemsResponse {
+  required ErrorCode error = 1;
+}
+
+message UpdateEventModeSerialRequest {
+  optional string event_mode_serial = 1;
+}
+
+message UpdateEventModeSerialResponse {
+  required ErrorCode error = 1;
+  optional string event_mode_serial = 2;
+  optional uint32 end_at = 3;
+  required EventModeSerialErrorCode serial_error = 4;
+  optional uint32 start_at = 5;
+}
+
+message ParticipateInInviteFriendCampaignRequest {
+  required uint32 inviting_user_id = 1;
+  required uint32 invited_user_id = 2;
+  required uint32 source_car_id = 3;
+  required bool transmission = 4;
+}
+
+message ParticipateInInviteFriendCampaignResponse {
+  required ErrorCode error = 1;
+}
+
+message ConsumeUserItemRequest {
+  required uint32 user_id = 1;
+  required uint32 car_id = 2;
+  required uint32 item_id = 3;
+}
+
+message ConsumeUserItemResponse {
+  required ErrorCode error = 1;
+}
+
+message LoadGhostExpeditionInfoRequest {
+  required uint32 ghost_expedition_id = 1;
+  required uint32 car_id = 2;
+}
+
+message LoadGhostExpeditionInfoResponse {
+  required ErrorCode error = 1;
+  optional uint32 sugoroku_point = 2;
+  optional uint32 score = 3;
+  required uint32 local_score = 4;
+  optional uint32 consecutive_losses = 5;
+  optional uint32 rescued_sugoroku_point = 6;
+  repeated CarEntry rescuers = 7;
+  repeated uint32 afterevent_battled_cars = 9;
+}
+
+message LoadGhostExpeditionTargetsRequest {
+  required uint32 ghost_expedition_id = 1;
+  required uint32 car_id = 2;
+}
+
+message LoadGhostExpeditionTargetsResponse {
+  required ErrorCode error = 1;
+  repeated GhostCar candidates = 2;
+  repeated WantedCar wanted_cars = 3;
+  required uint32 local_score = 4;
+  repeated CarEntry recent_winners = 5;
+}
+
+message LoadGhostExpeditionResultRequest {
+  required uint32 ghost_expedition_id = 1;
+  required uint32 car_id = 2;
+}
+
+message LoadGhostExpeditionResultResponse {
+  required ErrorCode error = 1;
+  required uint32 score = 2;
+  required uint32 local_score = 3;
+  repeated GhostExpeditionRankingEntry local_ranking = 4;
+}
+
+message Car {
+  optional uint32 car_id = 1;
+  optional uint32 user_id = 2;
+  optional uint32 region_id = 3;
+  optional string name = 4;
+  optional uint32 manufacturer = 5;
+  optional uint32 model = 6;
+  optional uint32 visual_model = 7;
+  optional uint32 default_color = 8;
+  required uint32 custom_color = 9;
+  required uint32 wheel = 10;
+  required uint32 wheel_color = 11;
+  required uint32 aero = 12;
+  required uint32 bonnet = 13;
+  required uint32 wing = 14;
+  optional GTWing gt_wing = 15;
+  required uint32 mirror = 16;
+  required uint32 sticker = 17;
+  required uint32 sticker_color = 18;
+  repeated MiniSticker mini_stickers = 19;
+  required uint32 side_sticker = 20;
+  required uint32 side_sticker_color = 21;
+  required uint32 roof_sticker = 22;
+  required uint32 roof_sticker_color = 23;
+  required uint32 neon = 24;
+  required uint32 trunk = 25;
+  required uint32 plate = 26;
+  required uint32 plate_color = 27;
+  required uint32 plate_number = 28;
+  required uint32 special_sticker = 29;
+  required uint32 special_sticker_color = 30;
+  required uint32 tune_power = 31;
+  required uint32 tune_handling = 32;
+  required string title = 33;
+  required uint32 level = 34;
+  optional bool team_sticker = 35;
+  optional uint32 team_id = 36;
+  optional string team_name = 37;
+  optional uint32 team_sticker_font = 38;
+  optional uint32 team_decoration = 39;
+  optional uint32 team_decoration_color = 40;
+  optional uint32 rival_marker = 41;
+  optional uint32 rival_marker_color = 42;
+  optional uint32 last_played_at = 45;
+  optional Place last_played_place = 46;
+  optional uint32 aura = 47;
+  optional uint32 aura_motif = 48;
+  optional uint32 ghost_level = 49;
+  optional string country = 50;
+  optional string search_code = 51;
+}
+
+message CarSetting {
+  optional uint32 car_id = 1;
+  required bool view = 2;
+  required bool transmission = 3;
+  required bool retire = 4;
+  required uint32 meter = 5;
+  required bool navigation_map = 6;
+  required uint32 volume = 7;
+  required uint32 bgm = 8;
+  required uint32 nameplate = 9;
+  required uint32 nameplate_color = 10;
+  optional uint32 nameplate_frame = 11;
+  optional uint32 nameplate_frame_color = 12;
+  required uint32 terminal_background = 13;
+}
+
+message GTWing {
+  required uint32 pillar = 1;
+  required uint32 pillar_material = 2;
+  required uint32 main_wing = 3;
+  required uint32 main_wing_color = 4;
+  required uint32 wing_tip = 5;
+  required uint32 material = 6;
+}
+
+message MiniSticker {
+  required uint32 mini_sticker = 1;
+  required uint32 mini_sticker_color = 2;
+}
+
+message CarItem {
+  required ItemCategory category = 1;
+  required uint32 item_id = 2;
+  optional uint32 amount = 3;
+}
+
+message CopiedCar {
+  required Car car = 1;
+  required uint32 remaining_play_counts = 2;
+}
+
+message FriendCar {
+  required Car car = 1;
+  optional uint32 friendship_level = 2;
+  required bool nonhuman = 3;
+}
+
+message ChallengerCar {
+  required GhostCar ghost_car = 1;
+  required bool immediate = 2;
+  required uint32 stamp = 3;
+  required sint32 result = 4;
+}
+
+message StampTargetCar {
+  required Car car = 1;
+  required uint32 return_count = 2;
+  required bool locked = 3;
+  required bool recommended = 4;
+}
+
+message PreviousVersionStampTargetCar {
+  required Car car = 1;
+  optional uint32 current_car_id = 2;
+  required uint32 return_count = 3;
+}
+
+message GhostCar {
+  required Car car = 1;
+  optional uint32 area = 2;
+  optional uint32 ramp = 3;
+  optional bool nonhuman = 4;
+  optional uint32 character_effect = 5;
+  optional GhostType type = 6;
+  optional uint64 trail_id = 7;
+}
+
+message Team {
+  required uint32 team_id = 1;
+  required string name = 2;
+  required uint32 num_of_members = 3;
+  required uint32 num_of_member_cars = 4;
+  required uint32 leader_user_id = 5;
+  required string leader_car_name = 6;
+  required uint32 leader_region_id = 7;
+  required uint32 sticker_font = 8;
+  required bool fullfilled = 9;
+  required bool closed = 10;
+  required bool recruitment_suspended = 11;
+  required uint32 created_at = 12;
+  required Place home_place = 13;
+}
+
+message TeamMember {
+  required uint32 user_id = 1;
+  required Car car = 2;
+  required uint32 num_of_owned_cars = 3;
+}
+
+message TeamApplicant {
+  required uint32 user_id = 1;
+  required Car car = 2;
+  required uint32 num_of_owned_cars = 3;
+  required uint32 expires_at = 4;
+}
+
+message Place {
+  required string place_id = 1;
+  required string shop_name = 2;
+  required uint32 region_id = 3;
+  required string country = 4;
+}
+
+message SystemSetting {
+  required uint32 m_coin_chute = 1;
+  required uint32 m_buy_card_cost = 2;
+  required uint32 m_game_cost = 3;
+  required uint32 m_continue_cost = 4;
+  required uint32 m_full_course_cost = 5;
+  required bool m_free_play = 6;
+  optional uint32 m_pcb_id = 7;
+  required bool m_ic_card_rw = 8;
+  required bool m_ic_card_vender = 9;
+  optional bool m_mg_card_rw = 10;
+  optional bool m_force_feedback = 11;
+  required bool m_wins_and_remains = 12;
+  required uint32 m_event_mode = 13;
+  required bool m_event_mode_dist = 14;
+  required uint32 m_close_type = 15;
+  required uint32 m_close_sun = 16;
+  required uint32 m_close_mon = 17;
+  required uint32 m_close_tue = 18;
+  required uint32 m_close_wed = 19;
+  required uint32 m_close_thu = 20;
+  required uint32 m_close_fri = 21;
+  required uint32 m_close_sat = 22;
+  required uint32 m_close_day = 23;
+  optional bool m_touch_panel = 24;
+  required uint32 m_game_vol = 25;
+  required uint32 m_attract_vol = 26;
+  optional uint32 m_calib_handle_center = 27;
+  optional uint32 m_calib_accel_center = 28;
+  optional uint32 m_calib_brake_center = 29;
+  optional uint32 m_calib_touch_left = 30;
+  optional uint32 m_calib_touch_right = 31;
+  optional uint32 m_calib_touch_top = 32;
+  optional uint32 m_calib_touch_bottom = 33;
+  optional bool m_banacoin_enabled = 34;
+  optional uint32 m_scratch_cost = 35;
+}
+
+message GhostCompetitionSchedule {
+  required uint32 competition_id = 1;
+  required uint32 qualifying_period_start_at = 2;
+  required uint32 qualifying_period_close_at = 3;
+  required uint32 competition_start_at = 4;
+  required uint32 competition_close_at = 5;
+  required uint32 competition_end_at = 6;
+  required uint32 length_of_period = 7;
+  required uint32 length_of_interval = 8;
+  required uint32 area = 9;
+  required uint32 minigame_pattern_id = 10;
+}
+
+message GhostCompetitionParameter {
+  repeated float parameters1 = 1;
+  required bool parameters2 = 2;
+}
+
+message SpecialGhostSchedule {
+  required uint32 start_at = 1;
+  required uint32 end_at = 2;
+  required uint32 announcement_end_at = 3;
+}
+
+message SpecialAuraMotif {
+  required uint32 aura_motif = 1;
+  required uint32 medal_points = 2;
+}
+
+message TransferNotice {
+  required bool need_to_see_transferred = 1;
+  required bool need_to_rename_car = 2;
+  required bool need_to_rename_team = 3;
+}
+
+message RepayingCampaignSchedule {
+  required uint32 start_at = 1;
+  required uint32 end_at = 2;
+  required uint32 announcement_end_at = 3;
+  required uint32 target_maxi_gold = 4;
+  required uint32 repayment_maxi_gold = 5;
+}
+
+message GameFeatureVersion {
+  required uint32 version = 1;
+  required uint32 year = 2;
+  required uint32 month = 3;
+  required uint32 pluses = 4;
+  required uint32 release_at = 5;
+}
+
+message BingoSchedule {
+  required uint32 id = 1;
+  required uint32 announcement_start_at = 2;
+  required uint32 start_at = 3;
+  required uint32 end_at = 4;
+  required uint32 num_of_deletions_to_acquire_name_bonus = 5;
+  required bool name_bonus_selectable = 6;
+  required uint32 prize_item_id1 = 7;
+  required uint32 prize_item_id2 = 8;
+  required uint32 prize_item_id3 = 9;
+}
+
+message BingoCard {
+  required uint32 num_of_squares = 1;
+  repeated string sheet = 2;
+  optional bool completed = 3;
+  optional uint32 bingo_card_id = 4;
+}
+
+message CarCampaignSchedule {
+  required uint32 campaign_id = 1;
+  required uint32 announcement_start_at = 2;
+  required uint32 start_at = 3;
+  required uint32 end_at = 4;
+}
+
+message ScratchSheet {
+  message ScratchSquare {
+    required ItemCategory category = 1;
+    required uint32 item_id = 2;
+    required bool earned = 3;
+  }
+
+  repeated ScratchSheet.ScratchSquare squares = 1;
+}
+
+message UserItem {
+  required ItemCategory category = 1;
+  required uint32 item_id = 2;
+  optional uint32 user_item_id = 3;
+  optional uint32 earned_at = 4;
+}
+
+message InviteFriendCampaignSchedule {
+  required uint32 campaign_id = 1;
+  required uint32 start_at = 2;
+  required uint32 end_at = 3;
+  required uint32 coupon_unreceivable_at = 4;
+}
+
+message GhostExpeditionSchedule {
+  required uint32 ghost_expedition_id = 1;
+  required uint32 start_at = 2;
+  required uint32 end_at = 3;
+  required uint32 afterevent_end_at = 4;
+  required string opponent_country = 5;
+}
+
+message GhostExpeditionRankingEntry {
+  optional uint32 rank = 1;
+  required uint32 score = 2;
+  required Car car = 3;
+}
+
+message WantedCar {
+  required GhostCar ghost = 1;
+  required uint32 wanted_id = 2;
+  required uint32 bonus = 3;
+  required uint32 num_of_hostages = 4;
+  optional CarEntry hostage = 5;
+  optional uint32 defeated_me_count = 6;
+}
+
+message CarEntry {
+  required string name = 1;
+  required uint32 level = 2;
+  required string title = 3;
+  required uint32 model = 4;
+  required uint32 visual_model = 5;
+  required uint32 default_color = 6;
+  optional uint32 score = 7;
+}
+
+message GhostTrail {
+  required uint32 car_id = 1;
+  required uint32 area = 2;
+  required uint32 ramp = 3;
+  required uint32 played_at = 4;
+  optional Place played_place = 5;
+  required bytes trail = 6;
+}
+
+message PlaceList {
+  repeated Place places = 1;
+}
+
+message GhostList {
+  repeated GhostCar ghosts = 1;
+}
+
+message CarSummary {
+  required uint32 hit_count = 1;
+  repeated Car cars = 2;
+}
+
+message GhostSummary {
+  repeated GhostCar ghosts = 1;
+}
+
+message FileList {
+  message FileInfo {
+    required uint32 file_id = 1;
+    required FileType file_type = 2;
+    required uint32 file_size = 3;
+    required string url = 4;
+    required bytes sha1sum = 5;
+    required uint32 not_before = 6;
+    required uint32 not_after = 7;
+  }
+
+  repeated FileList.FileInfo files = 1;
+  optional uint32 interval = 2;
+}
+
+message GhostCompetitionTarget {
+  required uint32 competition_id = 1;
+  optional uint32 special_ghost_id = 2;
+  required GhostCar ghost_car = 3;
+  required uint64 trail_id = 4;
+  required uint32 updated_at = 5;
+  optional GhostCompetitionSchedule competition_schedule = 6;
+}
+
+message GhostExpeditionRanking {
+  required uint32 local_score = 1;
+  optional GhostExpeditionRankingEntry todays_mvp = 2;
+  repeated GhostExpeditionRankingEntry local_ranking = 3;
+}
+
+message GhostExpeditionParticipants {
+  required string place_id = 1;
+  repeated uint32 participant_cars = 2;
+}
